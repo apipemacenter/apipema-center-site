@@ -87,7 +87,7 @@ import './Stores.scss';
               data-store-category-item={brand.category}
             >
               <a
-                href="/lojas"
+                href={`/lojas/${brand.id}`}
                 class:list={['store-card', `store-card--${brand.surfaceTone ?? 'light'}`]}
                 data-store-interactive
                 aria-label={`${brand.name} — Categoria ${brand.category}`}

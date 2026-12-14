@@ -4,9 +4,10 @@ import './Header.scss';
 
 interface Props {
   homePrefix?: string;
+  activeNavId?: 'inicio' | 'lojas' | 'servicos' | 'sobre' | 'contato' | 'none';
 }
 
-const { homePrefix = '' } = Astro.props;
+const { homePrefix = '', activeNavId = 'inicio' } = Astro.props;
 
 interface NavLink {
   label: string;
@@ -16,11 +17,11 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
-  { label: 'Início', href: `${homePrefix}#inicio`, id: 'inicio', active: !homePrefix },
-  { label: 'Lojas', href: `${homePrefix}#lojas`, id: 'lojas' },
-  { label: 'Serviços', href: `${homePrefix}#servicos`, id: 'servicos' },
-  { label: 'Sobre', href: `${homePrefix}#sobre`, id: 'sobre' },
-  { label: 'Contato', href: `${homePrefix}#contato`, id: 'contato' },
+  { label: 'Início', href: `${homePrefix}#inicio`, id: 'inicio', active: activeNavId === 'inicio' },
+  { label: 'Lojas', href: activeNavId === 'lojas' ? '/lojas' : `${homePrefix}#lojas`, id: 'lojas', active: activeNavId === 'lojas' },
+  { label: 'Serviços', href: `${homePrefix}#servicos`, id: 'servicos', active: activeNavId === 'servicos' },
+  { label: 'Sobre', href: `${homePrefix}#sobre`, id: 'sobre', active: activeNavId === 'sobre' },
+  { label: 'Contato', href: `${homePrefix}#contato`, id: 'contato', active: activeNavId === 'contato' },
 ];
 
 const quickDirectory = [

@@ -8,7 +8,7 @@ ServerSignature Off
   Require all denied
 </FilesMatch>
 
-<FilesMatch "^(package(-lock)?\.json|tsconfig\.json|astro\.config\..*|.*\.md|Frente\.jpg\.jpeg|Assinatura Visual - Apipema Center\.png)$">
+<FilesMatch "^(package(-lock)?\.json|tsconfig\.json|astro\.config\..*|.*\.md|Frente\.jpg\.jpeg|Assinatura Visual.*|apipema-favicon\.png)$">
   Require all denied
 </FilesMatch>
 
@@ -29,7 +29,12 @@ ServerSignature Off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Internally route public requests to /dist/
+  # Resolve clean route names (e.g. /lojas or /lojas/) directly to /dist/<route>.html
+  RewriteCond %{REQUEST_URI} !^/dist/
+  RewriteCond %{DOCUMENT_ROOT}/dist/$1.html -f
+  RewriteRule ^(.+?)/?$ dist/$1.html [L]
+
+  # Internally route all other public requests to /dist/
   RewriteCond %{REQUEST_URI} !^/dist/
   RewriteRule ^(.*)$ dist/$1 [L]
 </IfModule>

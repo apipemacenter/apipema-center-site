@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoreDetail from '../../components/StoreDetail/StoreDetail.astro';
+import Footer from '../../components/Footer/Footer.astro';
+import { storeBrands } from '../../data/stores';
+import type { StoreBrand } from '../../data/stores';
+
+export function getStaticPaths() {
+  return storeBrands.map((brand) => ({
+    params: { slug: brand.id },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: StoreBrand;
+}
+
+const { brand } = Astro.props;
+const { theme } = brand;
+
+const sameCategory = storeBrands.filter(
+  (item) => item.id !== brand.id && item.category === brand.category,
+);
+const otherCategories = storeBrands.filter(
+  (item) => item.id !== brand.id && item.category !== brand.category,
+);
+const relatedBrands = [...sameCategory, ...otherCategories].slice(0, 3);
+
+const navAccent = theme.navAccent ?? theme.accent;
+const navAccentHover = theme.navAccentHover ?? theme.accentHover;
+const ribbonGradient =
+  theme.ribbonGradient ?? `linear-gradient(90deg, ${theme.accent} 0%, ${theme.secondary ?? theme.accent} 100%)`;
+
+const pageThemeStyle = [
+  `--color-surface: ${theme.bg}`,
+  `--page-bg-gradient: ${theme.bgGradient}`,
+  `--color-brand: ${navAccent}`,
+  `--color-brand-orb: ${navAccent}`,
+  `--color-brand-dark: ${navAccentHover}`,
+  `--color-brand-tint: color-mix(in srgb, ${navAccent} 12%, transparent)`,
+  `--store-bg: ${theme.bg}`,
+  `--store-surface: ${theme.surface}`,
+  `--store-stage-bg: ${theme.stageBg}`,
+  `--store-ribbon: ${ribbonGradient}`,
+  `--store-ink: ${theme.ink}`,
+  `--store-muted: ${theme.muted}`,
+  `--store-accent: ${theme.accent}`,
+  `--store-accent-hover: ${theme.accentHover}`,
+  `--store-accent-text: ${theme.accentText}`,
+  `--store-accent-soft: ${theme.accentSoft}`,
+  `--store-secondary: ${theme.secondary ?? theme.accent}`,
+  `--store-border: ${theme.border}`,
+  `--footer-bg: transparent`,
+  `--footer-border: ${theme.border}`,
+  `--footer-ink: ${theme.ink}`,
+  `--footer-muted: ${theme.muted}`,
+  `--footer-accent: ${theme.accent}`,
+  `--footer-top-bg: ${theme.surface}`,
+].join('; ');
+---
+
+<BaseLayout
+  title={`${brand.name} — Lojas do Apipema Center`}
+  description={`${brand.summary} Visite no Apipema Center em Ondina ou acompanhe ${brand.instagramHandle} no Instagram.`}
+  homePrefix="/"
+  activeNavId="lojas"
+  bodyStyle={pageThemeStyle}
+  bodyClass={theme.isDark ? 'is-dark-brand' : 'is-brand-page'}
+  themeColor={theme.bg}
+>
+  <StoreDetail brand={brand} relatedBrands={relatedBrands} />
+  <Footer homePrefix="/" />
+</BaseLayout>
+
+<script>
+  import { initStoreDetailMotion } from '../../components/StoreDetail/store-detail-motion';
+
+  initStoreDetailMotion();
+</script>

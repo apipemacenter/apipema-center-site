@@ -16,6 +16,7 @@ ServerSignature Off
   AddType image/avif .avif
   AddType image/webp .webp
   AddType image/svg+xml .svg .svgz
+  AddType image/x-icon .ico
   AddType application/javascript .js .mjs
   AddType text/css .css
 </IfModule>
@@ -33,11 +34,10 @@ ServerSignature Off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Resolve clean paths to static HTML files if they exist
+  # Resolve clean paths (including /lojas alongside /lojas/) to static HTML files
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^([^.]+)$ $1.html [L]
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 ErrorDocument 404 /404.html
@@ -56,6 +56,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>

@@ -1,0 +1,168 @@
+---
+import Icon from '../Icon/Icon.astro';
+import { bentoStoreBrands, storeCategories } from '../../data/stores';
+import './StoresDirectory.scss';
+
+const categoryCounts: Record<string, number> = {
+  Todas: bentoStoreBrands.length,
+};
+
+for (const brand of bentoStoreBrands) {
+  categoryCounts[brand.category] = (categoryCounts[brand.category] ?? 0) + 1;
+}
+---
+
+<section class="directory" aria-labelledby="directory-title" data-lojas-page>
+  <div class="container directory__container">
+    <header class="directory__header" data-lojas-header>
+      <a href="/#lojas" class="directory__back" data-lojas-back>
+        <span class="directory__back-icon" aria-hidden="true">
+          <Icon name="chevron-left" size={16} strokeWidth={2} />
+        </span>
+        <span>Voltar para o início</span>
+      </a>
+
+      <div class="directory__heading-row">
+        <h1 id="directory-title" class="directory__title">
+          Nossas Lojas &amp; <span class="directory__title-accent">Serviços</span>
+        </h1>
+        <p class="directory__lead">
+          Conheça as marcas de serviços, moda e alimentação que fazem do Apipema
+          Center um ponto prático no dia a dia de Ondina.
+        </p>
+      </div>
+    </header>
+
+    <div class="directory__toolbar" data-lojas-toolbar>
+      <div class="directory__tabs" role="tablist" aria-label="Filtrar lojas por categoria" data-lojas-tabs>
+        <span class="directory__tab-indicator" aria-hidden="true" data-lojas-indicator></span>
+        {storeCategories.map((category, index) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['directory__tab', { 'is-active': index === 0 }]}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            data-lojas-tab={category}
+          >
+            <span>{category}</span>
+            <span class="directory__tab-count">{categoryCounts[category] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="directory__search">
+        <label class="sr-only" for="lojas-search-input">Buscar loja ou serviço</label>
+        <span class="directory__search-icon" aria-hidden="true">
+          <Icon name="search" size={17} strokeWidth={1.85} />
+        </span>
+        <input
+          id="lojas-search-input"
+          type="search"
+          class="directory__search-input"
+          placeholder="Buscar por nome ou categoria..."
+          autocomplete="off"
+          data-lojas-search
+        />
+        <button
+          type="button"
+          class="directory__search-clear"
+          aria-label="Limpar busca"
+          hidden
+          data-lojas-clear
+        >
+          <Icon name="x" size={16} strokeWidth={1.9} />
+        </button>
+      </div>
+    </div>
+
+    <div class="bento-grid" data-bento-grid>
+      {bentoStoreBrands.map((brand) => (
+        <article
+          class:list={[
+            'bento-card',
+            `bento-card--${brand.bentoSpan ?? 'medium'}`,
+            `bento-card--${brand.surfaceTone ?? 'light'}`,
+          ]}
+          data-bento-card
+          data-bento-category={brand.category}
+          data-bento-search={`${brand.name.toLowerCase()} ${brand.category.toLowerCase()} ${brand.summary.toLowerCase()}`}
+        >
+          <a
+            href={`/lojas/${brand.id}`}
+            class="bento-card__core"
+            aria-label={`Conhecer ${brand.name} — ${brand.category}`}
+          >
+            <span class="bento-card__spotlight" aria-hidden="true"></span>
+
+            <div class="bento-card__top">
+              <span class="bento-card__category">{brand.category}</span>
+              <span class="bento-card__arrow" aria-hidden="true">
+                <Icon name="arrow-up-right" size={16} strokeWidth={1.9} />
+              </span>
+            </div>
+
+            <div class:list={['bento-card__media', `bento-card__media--${brand.logoScale ?? 'wide'}`]}>
+              <img
+                src={brand.logo}
+                alt={brand.name}
+                width={brand.width}
+                height={brand.height}
+                loading="lazy"
+                decoding="async"
+                class="bento-card__logo"
+              />
+            </div>
+
+            <div class="bento-card__body">
+              <h2 class="bento-card__name">{brand.name}</h2>
+              <p class="bento-card__summary">{brand.summary}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+
+      <article class="bento-card bento-card--banner" data-bento-card data-bento-banner>
+        <div class="bento-card__core bento-card__core--banner">
+          <div class="bento-banner__content">
+            <h2 class="bento-banner__title">
+              Visite o Apipema Center <span class="bento-banner__accent">em Ondina</span>
+            </h2>
+            <p class="bento-banner__text">
+              Rua Professor Sabino Silva, 836 — Jardim Apipema, Salvador. Manobrista e acesso facilitado para o seu dia a dia.
+            </p>
+            <a href="/#como-chegar" class="bento-banner__cta" data-lojas-cta>
+              <span>Como chegar</span>
+              <span class="bento-banner__cta-icon" aria-hidden="true">
+                <Icon name="arrow-right" size={16} strokeWidth={2.1} />
+              </span>
+            </a>
+          </div>
+
+          <div class="bento-banner__media">
+            <picture>
+              <source srcset="/images/apipema-hero.avif" type="image/avif" />
+              <source srcset="/images/apipema-hero.webp" type="image/webp" />
+              <img
+                src="/images/apipema-hero.jpg"
+                width="1920"
+                height="1092"
+                alt="Fachada do Apipema Center em Ondina"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="directory__empty" hidden data-lojas-empty>
+      <p class="directory__empty-text">
+        Nenhuma loja encontrada para <strong data-lojas-query></strong>.
+      </p>
+      <button type="button" class="directory__empty-reset" data-lojas-reset>
+        Limpar filtros
+      </button>
+    </div>
+  </div>
+</section>

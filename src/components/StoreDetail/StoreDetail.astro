@@ -1,0 +1,200 @@
+---
+import Icon from '../Icon/Icon.astro';
+import type { StoreBrand } from '../../data/stores';
+import './StoreDetail.scss';
+
+interface Props {
+  brand: StoreBrand;
+  relatedBrands: StoreBrand[];
+}
+
+const { brand, relatedBrands } = Astro.props;
+const { theme } = brand;
+---
+
+<section
+  class:list={['store-page', { 'store-page--dark': theme.isDark }]}
+  aria-labelledby="store-title"
+  data-store-page
+>
+  <div class="store-page__accent-arc" aria-hidden="true">
+    <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="380" cy="40" r="260" fill="var(--store-accent-soft)" />
+      <circle cx="410" cy="10" r="190" stroke="var(--store-secondary)" stroke-opacity="0.22" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="container store-page__container">
+    <nav class="store-page__nav" aria-label="Navegação de retorno" data-store-reveal>
+      <a href="/lojas" class="store-page__back">
+        <span class="store-page__back-icon" aria-hidden="true">
+          <Icon name="chevron-left" size={16} strokeWidth={2} />
+        </span>
+        <span>Todas as lojas</span>
+      </a>
+    </nav>
+
+    <div class="store-detail">
+      <div class="store-detail__visual" data-store-stage>
+        <div
+          class:list={[
+            'store-stage',
+            { 'store-stage--light': theme.stageTone === 'light' },
+          ]}
+        >
+          <div class="store-stage__core">
+            <span class="store-stage__ribbon" aria-hidden="true"></span>
+            <span class="store-stage__spotlight" aria-hidden="true"></span>
+
+            <div class:list={['store-stage__media', `store-stage__media--${brand.logoScale ?? 'wide'}`]}>
+              <img
+                src={brand.logo}
+                alt={brand.name}
+                width={brand.width}
+                height={brand.height}
+                decoding="async"
+                fetchpriority="high"
+                class:list={[
+                  'store-stage__logo',
+                  theme.logoTreatment && theme.logoTreatment !== 'default'
+                    ? `store-stage__logo--${theme.logoTreatment}`
+                    : '',
+                ]}
+              />
+            </div>
+
+            <a
+              href={brand.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="store-stage__handle-bar"
+              aria-label={`Abrir Instagram oficial de ${brand.name}: ${brand.instagramHandle}`}
+            >
+              <span class="store-stage__handle-left">
+                <Icon name="instagram" size={17} strokeWidth={1.85} />
+                <span>{brand.instagramHandle}</span>
+              </span>
+              <Icon name="arrow-up-right" size={16} strokeWidth={1.9} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-detail__content">
+        <span class="store-detail__category" data-store-reveal>
+          {brand.category}
+        </span>
+
+        <h1 id="store-title" class="store-detail__title" data-store-reveal>
+          {brand.name}
+        </h1>
+
+        {brand.subtitle && (
+          <p class="store-detail__subtitle" data-store-reveal>
+            {brand.subtitle}
+          </p>
+        )}
+
+        <div class="store-detail__copy" data-store-reveal>
+          <p>{brand.about}</p>
+          <p>{brand.experience}</p>
+        </div>
+
+        <ul class="store-detail__highlights" data-store-reveal>
+          {brand.highlights.map((item) => (
+            <li class="store-detail__highlight">
+              <span class="store-detail__dot" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="store-detail__actions" data-store-reveal>
+          <a
+            href={brand.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="store-detail__cta"
+            data-store-cta
+          >
+            <Icon name="instagram" size={19} strokeWidth={1.9} />
+            <span>Acompanhar no Instagram</span>
+            <span class="store-detail__cta-circle" aria-hidden="true">
+              <Icon name="arrow-up-right" size={16} strokeWidth={2.1} />
+            </span>
+          </a>
+
+          <a href="/#como-chegar" class="store-detail__secondary-link">
+            <Icon name="map-pin" size={16} strokeWidth={1.9} />
+            <span>Como chegar ao Apipema Center</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <dl class="store-meta" data-store-reveal>
+      <div class="store-meta__item">
+        <dt class="store-meta__label">Onde encontrar</dt>
+        <dd class="store-meta__value">Apipema Center — Rua Professor Sabino Silva, 836, Ondina</dd>
+      </div>
+      <div class="store-meta__item">
+        <dt class="store-meta__label">Categoria</dt>
+        <dd class="store-meta__value">{brand.category}</dd>
+      </div>
+      <div class="store-meta__item">
+        <dt class="store-meta__label">Instagram oficial</dt>
+        <dd class="store-meta__value">
+          <a
+            href={brand.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="store-meta__link"
+          >
+            {brand.instagramHandle}
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <section class="store-related" aria-labelledby="related-stores-title">
+      <div class="store-related__header" data-store-reveal>
+        <h2 id="related-stores-title" class="store-related__title">
+          Outras marcas no Apipema Center
+        </h2>
+        <a href="/lojas" class="store-related__all">
+          <span>Ver diretório completo</span>
+          <Icon name="arrow-right" size={16} strokeWidth={2} />
+        </a>
+      </div>
+
+      <div class="store-related__grid">
+        {relatedBrands.map((item) => (
+          <article
+            class:list={['related-card', { 'related-card--olive': item.surfaceTone === 'olive' }]}
+            data-related-card
+          >
+            <a href={`/lojas/${item.id}`} class="related-card__core">
+              <div class="related-card__top">
+                <span class="related-card__cat">{item.category}</span>
+                <span class="related-card__arrow" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={15} strokeWidth={1.9} />
+                </span>
+              </div>
+              <div class:list={['related-card__media', `related-card__media--${item.logoScale ?? 'wide'}`]}>
+                <img
+                  src={item.logo}
+                  alt={item.name}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="related-card__name">{item.name}</h3>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</section>

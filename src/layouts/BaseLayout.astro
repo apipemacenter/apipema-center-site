@@ -6,12 +6,20 @@ interface Props {
   title?: string;
   description?: string;
   homePrefix?: string;
+  activeNavId?: 'inicio' | 'lojas' | 'servicos' | 'sobre' | 'contato' | 'none';
+  bodyStyle?: string;
+  bodyClass?: string;
+  themeColor?: string;
 }
 
 const {
   title = 'Apipema Center — Tudo o que você precisa, em um só lugar',
   description = 'O Apipema Center é o seu ponto de encontro em Ondina, com lojas, serviços e conveniência para o seu dia a dia.',
   homePrefix = '',
+  activeNavId = 'inicio',
+  bodyStyle,
+  bodyClass,
+  themeColor = '#F7F6F0',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://apipemacenter.com.br').toString();
@@ -42,8 +50,11 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#F7F6F0" />
-    <link rel="icon" type="image/png" href="/brand/apipema-center-logo.png" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -69,14 +80,14 @@ const structuredData = {
 
     <script is:inline src="/scripts/js-detect.js"></script>
   </head>
-  <body>
+  <body class={bodyClass} style={bodyStyle}>
     <div class="page-progress" aria-hidden="true" data-page-progress></div>
 
     <a class="skip-link" href="#conteudo-principal">
       Ir para o conteúdo principal
     </a>
 
-    <Header homePrefix={homePrefix} />
+    <Header homePrefix={homePrefix} activeNavId={activeNavId} />
 
     <main id="conteudo-principal">
       <slot />

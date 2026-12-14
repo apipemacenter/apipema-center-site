@@ -18,42 +18,58 @@ const footerLinks = [
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <a href={homePrefix || '#inicio'} class="site-footer__brand" aria-label="Voltar ao início — Apipema Center">
-      <img
-        src="/brand/apipema-center-logo.png"
-        alt="Apipema Center"
-        width="1156"
-        height="221"
-        class="site-footer__logo"
-        loading="lazy"
-      />
-    </a>
-
-    <nav class="site-footer__nav" aria-label="Navegação do rodapé">
-      <ul class="site-footer__links">
-        {footerLinks.map((item) => (
-          <li>
-            <a href={item.href} class="site-footer__link">
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="site-footer__meta">
-      <p class="site-footer__copy">
-        Rua Professor Sabino Silva, 836 — Ondina, Salvador
-      </p>
-      <a
-        href="#inicio"
-        class="site-footer__top"
-        aria-label="Voltar ao topo da página"
-        data-back-to-top
-      >
-        <Icon name="arrow-up" size={17} strokeWidth={2} />
+  <div class="container">
+    <div class="site-footer__inner">
+      <a href={homePrefix || '#inicio'} class="site-footer__brand" aria-label="Voltar ao início — Apipema Center">
+        <img
+          src="/brand/apipema-center-logo.png"
+          alt="Apipema Center"
+          width="1156"
+          height="221"
+          class="site-footer__logo"
+          loading="lazy"
+        />
       </a>
+
+      <nav class="site-footer__nav" aria-label="Navegação do rodapé">
+        <ul class="site-footer__links">
+          {footerLinks.map((item) => (
+            <li>
+              <a href={item.href} class="site-footer__link">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">
+          Rua Professor Sabino Silva, 836 — Ondina, Salvador
+        </p>
+        <a
+          href="#inicio"
+          class="site-footer__top"
+          aria-label="Voltar ao topo da página"
+          data-back-to-top
+        >
+          <Icon name="arrow-up" size={17} strokeWidth={2} />
+        </a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__credit">
+        Criado e desenvolvido por{' '}
+        <a
+          href="https://www.criade.art.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-footer__credit-link"
+        >
+          Criade Comunicação e Design
+        </a>.
+      </p>
     </div>
   </div>
 </footer>

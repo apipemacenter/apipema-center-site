@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoresDirectory from '../components/StoresDirectory/StoresDirectory.astro';
+import Footer from '../components/Footer/Footer.astro';
+---
+
+<BaseLayout
+  title="Lojas e Serviços — Apipema Center"
+  description="Confira todas as lojas de serviços, moda e alimentação do Apipema Center em Ondina, Salvador."
+  homePrefix="/"
+  activeNavId="lojas"
+>
+  <StoresDirectory />
+  <Footer homePrefix="/" />
+</BaseLayout>
+
+<script>
+  import { initStoresDirectoryMotion } from '../components/StoresDirectory/stores-directory-motion';
+
+  initStoresDirectoryMotion();
+</script>

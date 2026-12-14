@@ -1,11 +1,14 @@
 @use '../abstracts/mixins' as *;
 
 body {
+  min-height: 100svh;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-ink);
   background-color: var(--color-surface);
+  background-image: var(--page-bg-gradient, none);
+  background-repeat: no-repeat;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -58,7 +61,10 @@ main {
   right: 0;
   z-index: 90;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--color-brand-orb) 0%, var(--color-brand-dark) 100%);
+  background: var(
+    --store-ribbon,
+    linear-gradient(90deg, var(--color-brand-orb) 0%, var(--color-brand-dark) 100%)
+  );
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
