@@ -121,6 +121,27 @@ export function initNavigation(): void {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const setActiveNav = (activeId: string): void => {
+    navLinks.forEach((link) => {
+      const isMatch = link.dataset.navLink === activeId;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const id = link.dataset.navLink;
+      if (id && document.getElementById(id)) {
+        setActiveNav(id);
+      }
+    });
+  });
+
   // Update active nav indicator while scrolling through sections
   const sections = ['inicio', 'lojas', 'servicos', 'sobre', 'contato']
     .map((id) => document.getElementById(id))
@@ -134,19 +155,9 @@ export function initNavigation(): void {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (!visible) return;
-        const activeId = visible.target.id;
-
-        navLinks.forEach((link) => {
-          const isMatch = link.dataset.navLink === activeId;
-          link.classList.toggle('is-active', isMatch);
-          if (isMatch) {
-            link.setAttribute('aria-current', 'page');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
+        setActiveNav(visible.target.id);
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.4] },
+      { rootMargin: '-25% 0px -35% 0px', threshold: [0.15, 0.4, 0.65] },
     );
 
     sections.forEach((section) => observer.observe(section));

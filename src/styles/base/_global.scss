@@ -1,5 +1,14 @@
 @use '../abstracts/mixins' as *;
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 body {
   min-height: 100svh;
   font-family: var(--font-sans);

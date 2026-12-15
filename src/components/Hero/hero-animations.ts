@@ -61,7 +61,20 @@ export function initHeroAnimations(): void {
       );
     }
 
-    if (description) {
+    const descriptionItems = gsap.utils.toArray<HTMLElement>('[data-hero-desc] > p');
+
+    if (descriptionItems.length > 0) {
+      tl.from(
+        descriptionItems,
+        {
+          y: 14,
+          opacity: 0,
+          duration: 0.48,
+          stagger: 0.065,
+        },
+        0.3,
+      );
+    } else if (description) {
       tl.from(
         description,
         {

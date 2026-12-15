@@ -1,0 +1,123 @@
+---
+import Icon from '../Icon/Icon.astro';
+import './Contact.scss';
+
+const whatsappHref =
+  'https://wa.me/5571992195761?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20Apipema%20Center.';
+---
+
+<section id="contato" class="contact" aria-labelledby="contato-title" data-contact-section>
+  <div class="contact__backdrop" aria-hidden="true">
+    <svg
+      class="contact__contours"
+      viewBox="0 0 1440 480"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M -30 35 C 180 95 360 80 520 15"
+        stroke="#95BE3E"
+        stroke-opacity="0.32"
+        stroke-width="1.3"
+        data-contact-draw
+      />
+      <path
+        d="M 980 465 C 1140 375 1300 350 1475 370"
+        stroke="#95BE3E"
+        stroke-opacity="0.36"
+        stroke-width="1.35"
+        data-contact-draw
+      />
+    </svg>
+
+    <div class="contact__arc" data-contact-arc>
+      <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="290" cy="180" r="170" fill="#DCE9BE" fill-opacity="0.62" />
+        <circle cx="310" cy="205" r="140" fill="#95BE3E" fill-opacity="0.44" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="container contact__container">
+    <header class="contact__header">
+      <div class="contact__eyebrow" data-contact-eyebrow>
+        <span class="contact__eyebrow-text">Contato</span>
+        <span class="contact__eyebrow-rule" aria-hidden="true" data-contact-rule></span>
+      </div>
+
+      <h2 id="contato-title" class="contact__title">
+        <span class="contact__title-line" data-contact-line>
+          Fale <strong class="contact__title-accent">Conosco</strong>
+        </span>
+      </h2>
+
+      <p class="contact__lead" data-contact-lead>
+        Tire dúvidas sobre nossas lojas, serviços, funcionamento ou
+        oportunidades comerciais diretamente pelo nosso WhatsApp.
+      </p>
+    </header>
+
+    <div class="contact__channels" data-contact-channels>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-channel contact-channel--interactive"
+        data-contact-item
+      >
+        <div class="contact-channel__top">
+          <span class="contact-channel__icon contact-channel__icon--wa" aria-hidden="true">
+            <Icon name="whatsapp" size={21} strokeWidth={1.9} />
+          </span>
+          <span class="contact-channel__arrow" aria-hidden="true">
+            <Icon name="arrow-up-right" size={16} strokeWidth={2} />
+          </span>
+        </div>
+        <div class="contact-channel__body">
+          <span class="contact-channel__label">WhatsApp</span>
+          <strong class="contact-channel__value">(71) 99219-5761</strong>
+          <span class="contact-channel__hint">Iniciar conversa</span>
+        </div>
+      </a>
+
+      <div class="contact-channel" data-contact-item>
+        <div class="contact-channel__top">
+          <span class="contact-channel__icon" aria-hidden="true">
+            <Icon name="clock" size={21} strokeWidth={1.85} />
+          </span>
+        </div>
+        <div class="contact-channel__body">
+          <span class="contact-channel__label">Horário de funcionamento</span>
+          <strong class="contact-channel__value">
+            Segunda a sexta-feira, das 08 às 20h. Sábado, das 08 às 18h.
+          </strong>
+        </div>
+      </div>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Apipema+Center+Rua+Professor+Sabino+Silva+836+Jardim+Apipema+Salvador"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-channel contact-channel--interactive"
+        data-contact-item
+      >
+        <div class="contact-channel__top">
+          <span class="contact-channel__icon" aria-hidden="true">
+            <Icon name="map-pin" size={21} strokeWidth={1.85} />
+          </span>
+          <span class="contact-channel__arrow" aria-hidden="true">
+            <Icon name="arrow-up-right" size={16} strokeWidth={2} />
+          </span>
+        </div>
+        <div class="contact-channel__body">
+          <span class="contact-channel__label">Endereço</span>
+          <strong class="contact-channel__value">
+            Rua Professor Sabino Silva, 836 — Jardim Apipema, Salvador
+          </strong>
+          <span class="contact-channel__hint">Abrir rota no mapa</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

@@ -141,7 +141,7 @@ export function initLocationSection(): void {
       );
     }
 
-    // Live Ondina radar pulse beacon on badge
+    // Live Jardim Apipema radar pulse beacon on badge
     if (pulseRing) {
       animate(pulseRing, {
         scale: [0.8, 2.2],

@@ -62,11 +62,11 @@ export const storeBrands: StoreBrand[] = [
     about:
       'A DryClean USA oferece lavanderia especializada com atenção aos tecidos delicados, roupas sociais e itens do dia a dia que exigem acabamento impecável.',
     experience:
-      'No Apipema Center, você encontra praticidade para deixar e retirar suas peças em Ondina, combinando agilidade com o padrão reconhecido da marca.',
+      'No Apipema Center, você encontra praticidade para deixar e retirar suas peças no Jardim Apipema, combinando agilidade com o padrão reconhecido da marca.',
     highlights: [
       'Cuidado especializado para roupas sociais e tecidos delicados',
       'Acabamento profissional com foco em conservação',
-      'Retirada prática no coração de Ondina',
+      'Retirada prática no coração do Jardim Apipema',
     ],
     instagramUrl: 'https://www.instagram.com/drycleanusasalvador/',
     instagramHandle: '@drycleanusasalvador',
@@ -109,7 +109,7 @@ export const storeBrands: StoreBrand[] = [
     highlights: [
       'Acompanhamento focado em postura e mobilidade',
       'Ambiente claro, organizado e acolhedor',
-      'Localização conveniente para a rotina em Ondina',
+      'Localização conveniente para a rotina no Jardim Apipema',
     ],
     instagramUrl: 'https://www.instagram.com/healthpilatesoficial/',
     instagramHandle: '@healthpilatesoficial',
@@ -236,7 +236,7 @@ export const storeBrands: StoreBrand[] = [
     about:
       'A Anna Pegova traz a tradição da cosmetologia francesa para Salvador, unindo dermocosméticos reconhecidos e tratamentos faciais e corporais conduzidos com rigor.',
     experience:
-      'Presente logo na fachada principal do Apipema Center, é um endereço de referência em Ondina para cuidados contínuos com a pele.',
+      'Presente logo na fachada principal do Apipema Center, é um endereço de referência no Jardim Apipema para cuidados contínuos com a pele.',
     highlights: [
       'Tratamentos faciais e corporais com tradição francesa',
       'Linha completa de dermocosméticos da marca',
@@ -324,11 +324,11 @@ export const storeBrands: StoreBrand[] = [
     about:
       'A Printt Cores entrega soluções gráficas com fidelidade de cor, impressões rápidas e acabamentos pensados para atender projetos pessoais, acadêmicos e corporativos.',
     experience:
-      'A conveniência de resolver materiais impressos e personalizados sem sair de Ondina, com atendimento ágil no Apipema Center.',
+      'A conveniência de resolver materiais impressos e personalizados sem sair do Jardim Apipema, com atendimento ágil no Apipema Center.',
     highlights: [
       'Impressões coloridas com nitidez e atenção ao acabamento',
       'Soluções práticas para demandas pessoais e profissionais',
-      'Atendimento ágil com fácil acesso em Ondina',
+      'Atendimento ágil com fácil acesso no Jardim Apipema',
     ],
     instagramUrl: 'https://www.instagram.com/printtcores/',
     instagramHandle: '@printtcores',
@@ -370,7 +370,7 @@ export const storeBrands: StoreBrand[] = [
     experience:
       'Um endereço prático no Apipema Center para momentos de autocuidado, preparo para eventos e manutenção da rotina.',
     highlights: [
-      'Cuidados capilares e serviços de salão em Ondina',
+      'Cuidados capilares e serviços de salão no Jardim Apipema',
       'Atendimento atento ao estilo de cada cliente',
       'Ambiente acolhedor com manobrista no centro comercial',
     ],
@@ -550,7 +550,7 @@ export const storeBrands: StoreBrand[] = [
     highlights: [
       'Seleção de alimentos naturais e empório saudável',
       'Opções práticas para uma rotina equilibrada',
-      'Atendimento próximo em Ondina',
+      'Atendimento próximo no Jardim Apipema',
     ],
     instagramUrl: 'https://www.instagram.com/vivaograo/',
     instagramHandle: '@vivaograo',
@@ -590,7 +590,7 @@ export const storeBrands: StoreBrand[] = [
     about:
       'A Eny Confeitaria e Café conquista pelo cuidado artesanal em doces, bolos, tortas e bebidas preparadas para tornar qualquer pausa mais acolhedora.',
     experience:
-      'O ponto ideal no Apipema Center para um café tranquilo, encontros rápidos ou encomendas especiais em Ondina.',
+      'O ponto ideal no Apipema Center para um café tranquilo, encontros rápidos ou encomendas especiais no Jardim Apipema.',
     highlights: [
       'Confeitaria artesanal com bolos, doces e tortas',
       'Espaço convidativo para café e pausas no dia',

@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header/Header.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat/WhatsAppFloat.astro';
 import '../styles/main.scss';
 
 interface Props {
@@ -13,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = 'Apipema Center — Tudo o que você precisa, em um só lugar',
-  description = 'O Apipema Center é o seu ponto de encontro em Ondina, com lojas, serviços e conveniência para o seu dia a dia.',
+  title = 'Apipema Center | Muito mais para você, em um só lugar.',
+  description = 'Muito mais que um centro comercial, o Apipema Center é um destino de compras, serviços, beleza, bem-estar e conveniência no Jardim Apipema.',
   homePrefix = '',
   activeNavId = 'inicio',
   bodyStyle,
@@ -30,8 +31,23 @@ const structuredData = {
   '@type': 'ShoppingCenter',
   name: 'Apipema Center',
   url: 'https://apipemacenter.com.br',
+  telephone: '+55-71-99219-5761',
   image: ogImageUrl,
   description,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '20:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Saturday',
+      opens: '08:00',
+      closes: '18:00',
+    },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Rua Professor Sabino Silva, 836',
@@ -97,6 +113,8 @@ const structuredData = {
       <slot />
     </main>
 
+    <WhatsAppFloat />
+
     <script>
       import { initPageFlow } from '../scripts/page-flow';
       import { initNavigation } from '../scripts/navigation';
@@ -104,6 +122,7 @@ const structuredData = {
       import { initStoresSection } from '../components/Stores/stores-animations';
       import { initServicesSection } from '../components/Services/services-animations';
       import { initLocationSection } from '../components/Location/location-animations';
+      import { initContactSection } from '../components/Contact/contact-animations';
 
       initPageFlow();
       initNavigation();
@@ -111,6 +130,7 @@ const structuredData = {
       initStoresSection();
       initServicesSection();
       initLocationSection();
+      initContactSection();
     </script>
   </body>
 </html>

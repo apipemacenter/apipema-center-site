@@ -16,8 +16,8 @@
   }
 
   @include up($bp-desktop) {
-    padding-top: calc(var(--header-height-desktop) + var(--header-top-offset) + clamp(1.5rem, 4.5svh, 3.75rem));
-    padding-bottom: clamp(2rem, 4.5svh, 3.5rem);
+    padding-top: calc(var(--header-height-desktop) + var(--header-top-offset) + clamp(1.1rem, 2.8svh, 2.25rem));
+    padding-bottom: clamp(1.5rem, 3.2svh, 2.5rem);
   }
 }
 
@@ -114,10 +114,10 @@
       linear-gradient(
         90deg,
         var(--color-surface) 0%,
-        rgba(247, 246, 240, 0.96) 18%,
-        rgba(247, 246, 240, 0.72) 32%,
-        rgba(247, 246, 240, 0.18) 50%,
-        rgba(247, 246, 240, 0) 68%
+        rgba(247, 246, 240, 0.97) 26%,
+        rgba(247, 246, 240, 0.84) 41%,
+        rgba(247, 246, 240, 0.34) 58%,
+        rgba(247, 246, 240, 0) 74%
       );
   }
 }
@@ -142,35 +142,35 @@
   flex-direction: column;
   justify-content: space-between;
   flex: 1 1 auto;
-  gap: clamp(1.25rem, 3svh, 2.5rem);
+  gap: clamp(1rem, 2.2svh, 1.85rem);
 
   @include up($bp-tablet) {
-    gap: clamp(2rem, 4svh, 3rem);
+    gap: clamp(1.25rem, 2.8svh, 2.25rem);
   }
 }
 
 .hero__content {
   pointer-events: auto;
-  max-width: 35rem;
+  max-width: 38rem;
 
   @include up($bp-tablet) {
     margin-block: auto;
-    max-width: 33rem;
-    padding-top: 0.5rem;
+    max-width: 35rem;
+    padding-top: 0.25rem;
   }
 
   @include up($bp-desktop) {
-    max-width: 36rem;
-    padding-top: 1rem;
+    max-width: 38.5rem;
+    padding-top: 0.5rem;
   }
 }
 
 .hero__title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(2rem, min(4.3vw, 6.4svh), 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.95rem, min(3.9vw, 5.6svh), 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
   color: var(--color-ink);
 }
 
@@ -189,15 +189,17 @@
 }
 
 .hero__description {
-  margin-top: clamp(0.85rem, 2svh, 1.6rem);
-  max-width: 30.5rem;
-  font-size: clamp(0.96875rem, min(1.3vw, 2svh), 1.15rem);
-  line-height: 1.64;
+  display: grid;
+  gap: clamp(0.6rem, 1.2svh, 0.9rem);
+  margin-top: clamp(0.95rem, 2svh, 1.5rem);
+  max-width: 35.5rem;
+  font-size: clamp(0.9375rem, min(1.1vw, 1.78svh), 1.04rem);
+  line-height: 1.6;
   color: var(--color-muted);
 }
 
 .hero__actions {
-  margin-top: clamp(1.25rem, 3svh, 2.25rem);
+  margin-top: clamp(1.15rem, 2.5svh, 1.85rem);
 }
 
 .hero__cta {
